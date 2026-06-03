@@ -1,0 +1,1345 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Community Event Portal — Bootstrap 5</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* Custom responsive helpers */
+    html { scroll-behavior: smooth; }
+
+    /* Hero background */
+    .hero-gradient {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a3d8f 60%, #198754 100%);
+    }
+
+    /* Gallery image border */
+    .gallery-img {
+      border: 3px solid #0d6efd;
+      border-radius: 50%;
+      object-fit: cover;
+      width: 110px;
+      height: 110px;
+      transition: transform 0.3s;
+    }
+    .gallery-img:hover { transform: scale(1.08); }
+
+    /* Badge overlay */
+    .img-badge-wrap { position: relative; display: inline-block; }
+    .img-badge-wrap .overlay-badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      font-size: 0.7rem;
+    }
+
+    /* Section heading accent */
+    .section-title {
+      border-left: 5px solid #0d6efd;
+      padding-left: 14px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card { margin: 0 auto; max-width: 320px; }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-calendar-event-fill me-2"></i>EventHub
+    </a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
+        <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        <li class="nav-item"><a class="nav-link" href="#preferences">Preferences</a></li>
+        <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link btn btn-outline-light btn-sm px-3 rounded-pill"
+             href="help.html" target="_blank">
+            Help&nbsp;<i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </li>
+      </ul>
+      <form class="d-flex ms-lg-3 mt-3 mt-lg-0" role="search">
+        <input class="form-control form-control-sm me-2" type="search"
+               placeholder="Search events" aria-label="Search">
+        <button class="btn btn-outline-light btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Hero Banner -->
+<header class="hero-gradient text-white py-5 text-center" id="home">
+  <div class="container py-4">
+        <p class="text-uppercase fw-bold text-warning letter-spacing-1 mb-2" style="letter-spacing:3px; font-size:.85rem;">
+      <i class="bi bi-star-fill me-1"></i> Welcome to
+    </p>
+    <h1 class="display-4 fw-bold mb-1">Local Community</h1>
+    <h2 class="display-5 fw-bold text-warning mb-3">Event Portal</h2>
+    <p class="lead text-white-50">Your one-stop portal for all local community events.</p>
+
+        <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+      <a href="#register" class="btn btn-warning btn-lg fw-bold px-5">
+        <i class="bi bi-pencil-square me-2"></i>Register Now
+      </a>
+      <a href="#events" class="btn btn-outline-light btn-lg px-5">
+        <i class="bi bi-calendar3 me-2"></i>View Events
+      </a>
+      <a href="#location" class="btn btn-success btn-lg px-5">
+        <i class="bi bi-geo-alt-fill me-2"></i>Find Nearby
+      </a>
+    </div>
+
+        <div class="mt-4">
+      <span class="badge bg-warning text-dark fs-6 py-2 px-4 rounded-pill">
+        <i class="bi bi-gift-fill me-1"></i>Free entry for first-time users! Code: <strong>FIRST2025</strong>
+      </span>
+    </div>
+  </div>
+</header>
+
+
+<!-- Stats Bar -->
+<div class="container-fluid py-0">
+  <div class="row text-center g-0">
+    <div class="col-6 col-md-3 bg-primary text-white py-4">
+      <i class="bi bi-people-fill fs-2 mb-1 d-block"></i>
+      <h4 class="fw-bold mb-0">2,500+</h4>
+      <small>Active Members</small>
+    </div>
+    <div class="col-6 col-md-3 bg-success text-white py-4">
+      <i class="bi bi-calendar-check-fill fs-2 mb-1 d-block"></i>
+      <h4 class="fw-bold mb-0">48</h4>
+      <small>Events This Month</small>
+    </div>
+    <div class="col-6 col-md-3 bg-warning text-dark py-4">
+      <i class="bi bi-geo-alt-fill fs-2 mb-1 d-block"></i>
+      <h4 class="fw-bold mb-0">12</h4>
+      <small>Cities Covered</small>
+    </div>
+    <div class="col-6 col-md-3 bg-danger text-white py-4">
+      <i class="bi bi-trophy-fill fs-2 mb-1 d-block"></i>
+      <h4 class="fw-bold mb-0">99%</h4>
+      <small>Happy Attendees</small>
+    </div>
+  </div>
+    <div class="bg-dark bg-gradient text-white text-center py-2">
+    <small><i class="bi bi-lightning-charge-fill text-warning me-1"></i>
+      Bootstrap 5 powers this portal — responsive, modern, and community-driven.
+    </small>
+  </div>
+</div>
+
+
+<div class="container my-5">
+
+    <!-- HOME — Category Cards -->
+  <section class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-house-fill text-primary me-2"></i>Explore Our Events
+    </h2>
+        <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-music-note-beamed text-primary fs-1 mb-3 d-block"></i>
+                        <h5 class="card-title fw-bold text-capitalize">music Events</h5>
+            <p class="card-text text-muted">Live concerts, festivals, and open-mic nights every weekend.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge bg-primary rounded-pill">Upcoming</span>
+              <a href="#events" class="btn btn-outline-primary btn-sm">View All</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-laptop text-success fs-1 mb-3 d-block"></i>
+                        <h5 class="card-title fw-bold text-uppercase">tech talks</h5>
+            <p class="card-text text-muted">Industry experts sharing insights on the latest in technology.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge bg-success rounded-pill">Featured</span>
+              <a href="#events" class="btn btn-outline-success btn-sm">View All</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <i class="bi bi-egg-fried text-warning fs-1 mb-3 d-block"></i>
+                        <h5 class="card-title fw-bold">Food Fairs</h5>
+            <p class="card-text text-muted text-lowercase">Celebrate local cuisine with chefs, tastings, and demos.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge bg-warning text-dark rounded-pill">Free Entry</span>
+              <a href="#events" class="btn btn-outline-warning btn-sm">View All</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap Structure -->
+  <section class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-diagram-3-fill text-primary me-2"></i>Bootstrap Structure
+    </h2>
+    <p class="text-muted mb-4">This page uses a simple structure where custom styling, scripts, and icon resources are organized separately.</p>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100">
+          <h6 class="fw-bold mb-2">CSS folder</h6>
+          <p class="small text-muted mb-0">Contains custom styles for page spacing, colors, and layout adjustments.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100">
+          <h6 class="fw-bold mb-2">JS folder</h6>
+          <p class="small text-muted mb-0">Holds scripts that handle form actions, feedback messages, and interactive behavior.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 h-100">
+          <h6 class="fw-bold mb-2">Icons folder</h6>
+          <p class="small text-muted mb-0">Uses Bootstrap Icons for buttons, headings, and navigation symbols.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-calendar3 text-primary me-2"></i>Upcoming Events
+    </h2>
+
+        <ul class="nav nav-tabs mb-4" id="eventTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="all-tab" data-bs-toggle="tab" href="#allEvents" role="tab">
+          <i class="bi bi-grid me-1"></i>All Events
+        </a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" id="music-tab" data-bs-toggle="tab" href="#musicEvents" role="tab">
+          <i class="bi bi-music-note me-1"></i>Music
+        </a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" id="tech-tab" data-bs-toggle="tab" href="#techEvents" role="tab">
+          <i class="bi bi-laptop me-1"></i>Tech
+        </a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" id="food-tab" data-bs-toggle="tab" href="#foodEvents" role="tab">
+          <i class="bi bi-egg-fried me-1"></i>Food
+        </a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- ALL EVENTS tab -->
+      <div class="tab-pane fade show active" id="allEvents" role="tabpanel">
+                <div class="row g-4">
+          <!-- Sidebar -->
+          <div class="col-md-3">
+            <div class="card border-0 bg-primary text-white shadow-sm h-100">
+              <div class="card-body p-3">
+                <h6 class="fw-bold mb-3"><i class="bi bi-funnel-fill me-2"></i>Filter Events</h6>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-light btn-sm text-start">
+                    <i class="bi bi-globe me-1"></i>All Cities
+                  </button>
+                  <button class="btn btn-outline-light btn-sm text-start">
+                    <i class="bi bi-building me-1"></i>Chennai
+                  </button>
+                  <button class="btn btn-outline-light btn-sm text-start">
+                    <i class="bi bi-building me-1"></i>Mumbai
+                  </button>
+                  <button class="btn btn-outline-light btn-sm text-start">
+                    <i class="bi bi-building me-1"></i>Delhi
+                  </button>
+                  <button class="btn btn-outline-light btn-sm text-start">
+                    <i class="bi bi-building me-1"></i>Bangalore
+                  </button>
+                </div>
+                <hr class="border-light opacity-50" />
+                <h6 class="fw-bold mb-2"><i class="bi bi-calendar2-range me-2"></i>Date Range</h6>
+                <input type="date" class="form-control form-control-sm mb-2" />
+                <input type="date" class="form-control form-control-sm" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Content area -->
+          <div class="col-md-9">
+                        <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="card shadow-sm border-0 h-100">
+                                    <div class="img-badge-wrap w-100">
+                    <img src="https://picsum.photos/seed/music1/400/200"
+                         class="card-img-top" alt="Music Festival"
+                         style="height:160px;object-fit:cover;" />
+                    <span class="overlay-badge badge bg-warning text-dark">
+                      <i class="bi bi-fire me-1"></i>Hot
+                    </span>
+                  </div>
+                  <div class="card-body">
+                    <span class="badge bg-primary mb-2">Music</span>
+                    <h5 class="card-title fw-bold">Music Festival 2025</h5>
+                    <p class="card-text text-muted small">Live performances across 3 stages. An unforgettable night!</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-primary fw-bold">₹500</span>
+                      <a href="#register" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="card shadow-sm border-0 h-100">
+                  <div class="img-badge-wrap w-100">
+                    <img src="https://picsum.photos/seed/tech1/400/200"
+                         class="card-img-top" alt="Tech Talk"
+                         style="height:160px;object-fit:cover;" />
+                    <span class="overlay-badge badge bg-success">
+                      <i class="bi bi-star-fill me-1"></i>New
+                    </span>
+                  </div>
+                  <div class="card-body">
+                    <span class="badge bg-success mb-2">Tech</span>
+                    <h5 class="card-title fw-bold">Tech Talk Series</h5>
+                    <p class="card-text text-muted small">AI, Cloud & Web Dev experts share their knowledge live.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-success fw-bold">₹300</span>
+                      <a href="#register" class="btn btn-success btn-sm">Register</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="card shadow-sm border-0 h-100">
+                  <img src="https://picsum.photos/seed/food1/400/200"
+                       class="card-img-top" alt="Food Fair"
+                       style="height:160px;object-fit:cover;" />
+                  <div class="card-body">
+                    <span class="badge bg-warning text-dark mb-2">Food</span>
+                    <h5 class="card-title fw-bold">Community Food Fair</h5>
+                    <p class="card-text text-muted small">Local cuisine, live cooking demos, and lots of fun!</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-warning fw-bold">Free</span>
+                      <a href="#register" class="btn btn-warning btn-sm text-dark">Register</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="card shadow-sm border-0 h-100">
+                  <img src="https://picsum.photos/seed/art1/400/200"
+                       class="card-img-top" alt="Art Show"
+                       style="height:160px;object-fit:cover;" />
+                  <div class="card-body">
+                    <span class="badge bg-danger mb-2">Art</span>
+                    <h5 class="card-title fw-bold">Community Art Show</h5>
+                    <p class="card-text text-muted small">100+ local artists showcasing their finest works.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="text-danger fw-bold">₹200</span>
+                      <a href="#register" class="btn btn-danger btn-sm">Register</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- /col-md-9 -->
+        </div><!-- /row -->
+      </div><!-- /allEvents -->
+
+      <!-- MUSIC tab -->
+      <div class="tab-pane fade" id="musicEvents" role="tabpanel">
+        <div class="alert alert-primary d-flex align-items-center">
+          <i class="bi bi-music-note-list fs-4 me-3"></i>
+          <div>
+            <strong>Music Events Only</strong><br>
+            <small>Jazz Night — June 14 &nbsp;|&nbsp; Rock Fest — June 28 &nbsp;|&nbsp; Open-Mic — Every Friday</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECH tab -->
+      <div class="tab-pane fade" id="techEvents" role="tabpanel">
+        <div class="alert alert-success d-flex align-items-center">
+          <i class="bi bi-cpu fs-4 me-3"></i>
+          <div>
+            <strong>Tech Events Only</strong><br>
+            <small>AI Summit — July 5 &nbsp;|&nbsp; Cloud Workshop — July 12 &nbsp;|&nbsp; Hackathon — July 20</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOD tab -->
+      <div class="tab-pane fade" id="foodEvents" role="tabpanel">
+        <div class="alert alert-warning d-flex align-items-center">
+          <i class="bi bi-basket fs-4 me-3"></i>
+          <div>
+            <strong>Food Events Only</strong><br>
+            <small>Street Food Fest — June 20 &nbsp;|&nbsp; Chef's Table — July 2 &nbsp;|&nbsp; Bake-Off — July 15</small>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-content -->
+  </section>
+
+
+    <!-- GALLERY Section -->
+  <section id="gallery" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-images text-primary me-2"></i>Event Gallery
+    </h2>
+
+        <div class="row row-cols-2 row-cols-sm-4 g-3 mb-4">
+      <div class="col text-center">
+                <img src="https://picsum.photos/seed/gal1/300/300"
+             class="gallery-img border border-primary border-3"
+             alt="Music Festival" title="Music Festival 2025" />
+        <p class="fw-bold mt-2 mb-0 small">Music Festival</p>
+        <span class="badge bg-primary rounded-pill">June 10</span>
+      </div>
+      <div class="col text-center">
+        <img src="https://picsum.photos/seed/gal2/300/300"
+             class="gallery-img border border-success border-3"
+             alt="Tech Talk" title="Tech Talk Series" />
+        <p class="fw-bold mt-2 mb-0 small">Tech Talk</p>
+        <span class="badge bg-success rounded-pill">June 20</span>
+      </div>
+      <div class="col text-center">
+        <img src="https://picsum.photos/seed/gal3/300/300"
+             class="gallery-img border border-warning border-3"
+             alt="Food Fair" title="Community Food Fair" />
+        <p class="fw-bold mt-2 mb-0 small">Food Fair</p>
+        <span class="badge bg-warning text-dark rounded-pill">July 1</span>
+      </div>
+      <div class="col text-center">
+        <img src="https://picsum.photos/seed/gal4/300/300"
+             class="gallery-img border border-danger border-3"
+             alt="Art Show" title="Community Art Show" />
+        <p class="fw-bold mt-2 mb-0 small">Art Show</p>
+        <span class="badge bg-danger rounded-pill">July 10</span>
+      </div>
+    </div>
+
+        <h5 class="fw-bold mb-3 text-muted">
+      <i class="bi bi-chat-quote me-2"></i>Featured Testimonials
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+                <div class="card border-0 shadow-lg rounded-4 p-3">
+          <div class="d-flex align-items-start gap-3">
+            <img src="https://picsum.photos/seed/user1/80/80"
+                 class="rounded-circle border border-primary border-2 flex-shrink-0"
+                 width="64" height="64" alt="User" />
+            <div>
+              <h6 class="fw-bold mb-1">Priya Sharma</h6>
+              <p class="text-muted small mb-1">"The Music Festival was absolutely incredible — best night of 2025!"</p>
+              <div class="d-flex gap-1">
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-lg rounded-4 p-3">
+          <div class="d-flex align-items-start gap-3">
+            <img src="https://picsum.photos/seed/user2/80/80"
+                 class="rounded-circle border border-success border-2 flex-shrink-0"
+                 width="64" height="64" alt="User" />
+            <div>
+              <h6 class="fw-bold mb-1">Arjun Mehta</h6>
+              <p class="text-muted small mb-1">"Tech Talk Series opened my eyes to new possibilities in AI and cloud."</p>
+              <div class="d-flex gap-1">
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-fill text-warning small"></i>
+                <i class="bi bi-star-half text-warning small"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- PRICING / PORTAL FEATURES -->
+  <section class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-tag-fill text-primary me-2"></i>Event Pricing
+    </h2>
+
+            <div class="row g-4 justify-content-center align-items-stretch">
+
+            <div class="col-md-4 order-md-2">
+        <div class="card border-primary border-2 shadow-lg text-center pricing-card h-100">
+          <div class="card-header bg-primary text-white py-3">
+            <span class="badge bg-warning text-dark mb-1">Most Popular</span>
+            <h5 class="fw-bold mb-0"><i class="bi bi-music-note-beamed me-2"></i>Music Festival</h5>
+          </div>
+          <div class="card-body p-4">
+            <h2 class="display-5 fw-bold text-primary">₹500</h2>
+            <p class="text-muted">per person</p>
+            <ul class="list-unstyled text-start mt-3">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>3 Live Stages</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Food Stalls Included</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Free Parking</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Digital Ticket</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent pb-4">
+            <a href="#register" class="btn btn-primary btn-lg w-100 rounded-pill">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+            <div class="col-md-4 order-md-1">
+        <div class="card border-0 shadow text-center pricing-card h-100">
+          <div class="card-header bg-success text-white py-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-laptop me-2"></i>Tech Talk</h5>
+          </div>
+          <div class="card-body p-4">
+            <h2 class="display-5 fw-bold text-success">₹300</h2>
+            <p class="text-muted">per person</p>
+            <ul class="list-unstyled text-start mt-3">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Expert Speakers</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Q&A Session</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Certificate</li>
+              <li class="mb-2"><i class="bi bi-x-circle-fill text-danger me-2"></i>No Food Included</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent pb-4">
+            <a href="#register" class="btn btn-success btn-lg w-100 rounded-pill">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+            <div class="col-md-4 order-md-3">
+        <div class="card border-0 shadow text-center pricing-card h-100">
+          <div class="card-header bg-warning text-dark py-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-egg-fried me-2"></i>Food Fair</h5>
+          </div>
+          <div class="card-body p-4">
+            <h2 class="display-5 fw-bold text-warning">FREE</h2>
+            <p class="text-muted">open entry</p>
+            <ul class="list-unstyled text-start mt-3">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>40+ Food Stalls</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Live Cooking Demos</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Kids Zone</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>No Registration</li>
+            </ul>
+          </div>
+          <div class="card-footer bg-transparent pb-4">
+            <a href="#register" class="btn btn-warning btn-lg w-100 rounded-pill text-dark">RSVP Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- PORTAL FEATURES — Flexbox showcase -->
+  <section class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-lightning-fill text-primary me-2"></i>Portal Features
+    </h2>
+        <div class="d-flex flex-column flex-md-row gap-3">
+      <div class="card border-0 bg-primary bg-gradient text-white shadow p-4 flex-fill text-center">
+        <i class="bi bi-lightning-charge-fill fs-1 mb-2"></i>
+        <h6 class="text-uppercase fw-bold">Fast Registration</h6>
+        <p class="small mb-0 text-white-50">Done in under 2 minutes</p>
+      </div>
+      <div class="card border-0 bg-success bg-gradient text-white shadow p-4 flex-fill text-center">
+        <i class="bi bi-shield-check-fill fs-1 mb-2"></i>
+        <h6 class="text-uppercase fw-bold">Secure Payments</h6>
+        <p class="small mb-0 text-white-50">100% safe transactions</p>
+      </div>
+      <div class="card border-0 bg-warning bg-gradient text-dark shadow p-4 flex-fill text-center">
+        <i class="bi bi-bell-fill fs-1 mb-2"></i>
+        <h6 class="text-uppercase fw-bold">Instant Alerts</h6>
+        <p class="small mb-0">Get notified instantly</p>
+      </div>
+      <div class="card border-0 bg-danger bg-gradient text-white shadow p-4 flex-fill text-center">
+        <i class="bi bi-headset fs-1 mb-2"></i>
+        <h6 class="text-uppercase fw-bold">24/7 Support</h6>
+        <p class="small mb-0 text-white-50">Always here to help</p>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- REGISTRATION Section -->
+  <section id="register" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-pencil-square text-primary me-2"></i>Event Registration
+    </h2>
+
+    <div class="row g-4">
+      <!-- Form col -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+
+                        <p class="fw-bold mb-2">Quick Select Event:</p>
+            <div class="d-flex gap-2 flex-wrap mb-4" id="toggleGroup" role="group">
+              <input type="radio" class="btn-check" name="quickEvent" id="qMusic" autocomplete="off" />
+              <label class="btn btn-outline-primary" for="qMusic">
+                <i class="bi bi-music-note me-1"></i>Music
+              </label>
+              <input type="radio" class="btn-check" name="quickEvent" id="qTech" autocomplete="off" />
+              <label class="btn btn-outline-success" for="qTech">
+                <i class="bi bi-laptop me-1"></i>Tech
+              </label>
+              <input type="radio" class="btn-check" name="quickEvent" id="qFood" autocomplete="off" />
+              <label class="btn btn-outline-warning" for="qFood">
+                <i class="bi bi-egg-fried me-1"></i>Food
+              </label>
+              <input type="radio" class="btn-check" name="quickEvent" id="qArt" autocomplete="off" />
+              <label class="btn btn-outline-danger" for="qArt">
+                <i class="bi bi-palette me-1"></i>Art
+              </label>
+            </div>
+
+            <form id="registrationForm" onsubmit="handleSubmit(event)">
+              <div class="row g-3">
+
+                                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="regName"
+                           placeholder="Full Name" required autofocus />
+                    <label for="regName"><i class="bi bi-person me-1"></i>Full Name</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="regEmail"
+                           placeholder="Email" required />
+                    <label for="regEmail"><i class="bi bi-envelope me-1"></i>Email Address</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="date" class="form-control" id="regDate"
+                           placeholder="Date" required />
+                    <label for="regDate"><i class="bi bi-calendar me-1"></i>Preferred Date</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <select class="form-select" id="eventType" required>
+                      <option value="">-- Select Event --</option>
+                      <option value="Music">🎵 Music Festival — ₹500</option>
+                      <option value="Tech">💻 Tech Talk — ₹300</option>
+                      <option value="Food">🍜 Food Fair — Free</option>
+                      <option value="Art">🎨 Art Show — ₹200</option>
+                    </select>
+                    <label for="eventType"><i class="bi bi-calendar-event me-1"></i>Event Type</label>
+                  </div>
+                </div>
+
+                                <div class="col-12">
+                  <div class="input-group">
+                    <span class="input-group-text bg-primary text-white">
+                      <i class="bi bi-chat-left-text"></i>
+                    </span>
+                    <textarea class="form-control" id="regMessage"
+                              placeholder="Any special requests or dietary needs…" rows="3"></textarea>
+                  </div>
+                </div>
+
+                                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+                    <label class="form-check-label" for="agreeTerms">
+                      I agree to the <a href="#">Terms &amp; Conditions</a>
+                    </label>
+                  </div>
+                  <div class="form-check mt-1">
+                    <input class="form-check-input" type="checkbox" id="newsletter" />
+                    <label class="form-check-label" for="newsletter">
+                      Subscribe to our newsletter
+                    </label>
+                  </div>
+                </div>
+
+                                <div class="col-12">
+                  <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                    <i class="bi bi-send-fill me-2"></i>Register Now
+                  </button>
+                </div>
+
+                                <div class="col-6">
+                  <button type="reset" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                  </button>
+                </div>
+                <div class="col-6">
+                  <button type="button" class="btn btn-outline-danger w-100" onclick="alert('Cancelled!')">
+                    <i class="bi bi-x-lg me-1"></i>Cancel
+                  </button>
+                </div>
+
+              </div><!-- /row g-3 -->
+
+              <!-- output tag for confirmation (HTML5 Exercise 5) -->
+              <output id="confirmOutput" class="d-block alert alert-success mt-3 d-none">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong>Registration Successful!</strong> You'll receive a confirmation email shortly.
+              </output>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar info col -->
+      <div class="col-lg-4">
+        <div class="card border-0 bg-primary text-white shadow-sm mb-3">
+          <div class="card-body p-4">
+            <h5 class="fw-bold"><i class="bi bi-info-circle-fill me-2"></i>Event Info</h5>
+            <ul class="list-unstyled mt-3 mb-0">
+              <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Music Festival — ₹500</li>
+              <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Tech Talk — ₹300</li>
+              <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Food Fair — Free</li>
+              <li class="mb-2"><i class="bi bi-check2-circle me-2"></i>Art Show — ₹200</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card border-0 bg-warning shadow-sm mb-3">
+          <div class="card-body p-4 text-dark">
+            <h5 class="fw-bold"><i class="bi bi-star-fill me-2"></i>First Time?</h5>
+            <p class="mb-0 small">Register today and get free entry to your first event!
+              Use code <strong>FIRST2025</strong></p>
+          </div>
+        </div>
+                <div class="card border-0 shadow-sm">
+          <div class="card-body p-3">
+            <p class="fw-bold small mb-2">Share this event:</p>
+            <div class="btn-group w-100" role="group">
+              <button class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-facebook"></i>
+              </button>
+              <button class="btn btn-outline-info btn-sm">
+                <i class="bi bi-twitter-x"></i>
+              </button>
+              <button class="btn btn-outline-success btn-sm">
+                <i class="bi bi-whatsapp"></i>
+              </button>
+              <button class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-instagram"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- FEEDBACK Section -->
+  <section id="feedback" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-chat-heart-fill text-primary me-2"></i>Event Feedback
+    </h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+
+        <!-- onblur phone validation -->
+        <div class="form-floating mb-3">
+          <input type="tel" class="form-control" id="phone"
+                 placeholder="Phone" onblur="validatePhone()" />
+          <label><i class="bi bi-telephone me-1"></i>Phone Number</label>
+        </div>
+
+        <!-- onchange — show fee -->
+        <select class="form-select mb-3" id="feedbackEventType" onchange="showFeedbackFee()">
+          <option value="">-- Select Event You Attended --</option>
+          <option value="Music">🎵 Music Festival</option>
+          <option value="Tech">💻 Tech Talk</option>
+          <option value="Food">🍜 Food Fair</option>
+          <option value="Art">🎨 Art Show</option>
+        </select>
+        <div id="feeDisplay" class="alert alert-info d-none py-2 small"></div>
+
+        <!-- onkeyup — character counter -->
+        <div class="input-group mb-2">
+          <span class="input-group-text"><i class="bi bi-chat-quote"></i></span>
+          <textarea class="form-control" id="feedbackText"
+                    placeholder="Share your experience…"
+                    onkeyup="countChars()" rows="4"></textarea>
+        </div>
+        <small id="charCount" class="text-muted">0 / 300 characters</small>
+
+        <div class="mt-3">
+                    <div class="btn-group w-100" role="group">
+            <button class="btn btn-outline-primary" onclick="submitFeedback()">
+              <i class="bi bi-hand-thumbs-up me-1"></i>Submit
+            </button>
+            <button class="btn btn-outline-secondary" onclick="clearFeedback()">
+              <i class="bi bi-x-circle me-1"></i>Clear
+            </button>
+          </div>
+          <div id="feedbackSuccess" class="alert alert-success mt-3 d-none small">
+            <i class="bi bi-emoji-smile me-2"></i>Thank you for your feedback! 🎉
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+          <!-- ondblclick to zoom — Exercise 8.1 dblclick event -->
+          <img src="https://picsum.photos/seed/event5/400/230"
+               class="card-img-top"
+               alt="Event Highlight"
+               ondblclick="this.style.transform = this.style.transform ? '' : 'scale(1.25)'"
+               style="cursor:pointer; transition:transform 0.3s; object-fit:cover;" />
+          <div class="card-body p-3">
+            <h5 class="card-title fw-bold">Share Your Experience</h5>
+            <p class="card-text text-muted small">
+              <i class="bi bi-info-circle me-1"></i>Double-click the image to zoom in!
+            </p>
+                        <div class="d-flex gap-2 flex-wrap mt-2">
+              <span class="badge rounded-pill bg-primary">Music</span>
+              <span class="badge rounded-pill bg-success">Tech</span>
+              <span class="badge rounded-pill bg-warning text-dark">Food</span>
+              <span class="badge rounded-pill bg-danger">Art</span>
+              <span class="badge rounded-pill bg-dark">Yoga</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- VIDEO + MODAL + ACCORDION -->
+  <section id="video" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-play-circle-fill text-primary me-2"></i>Event Promo Video
+    </h2>
+    <div class="row align-items-start g-4">
+      <div class="col-md-8">
+                <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow">
+          <video controls
+                 oncanplay="document.getElementById('videoMsg').classList.remove('d-none')"
+                 onbeforeunload="return 'Are you sure you want to leave?'">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div id="videoMsg" class="alert alert-success mt-3 d-none small">
+          <i class="bi bi-check-circle-fill me-2"></i><strong>Video ready to play!</strong>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="d-grid gap-3">
+
+                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#infoModal">
+            <i class="bi bi-calendar2-event me-2"></i>View Event Details
+          </button>
+
+                    <div class="row g-2">
+            <div class="col-6"><button class="btn btn-secondary w-100 btn-sm">Secondary</button></div>
+            <div class="col-6"><button class="btn btn-success w-100 btn-sm">Success</button></div>
+            <div class="col-6"><button class="btn btn-danger w-100 btn-sm">Danger</button></div>
+            <div class="col-6"><button class="btn btn-warning w-100 btn-sm text-dark">Warning</button></div>
+            <div class="col-6"><button class="btn btn-info w-100 btn-sm text-dark">Info</button></div>
+            <div class="col-6"><button class="btn btn-dark w-100 btn-sm">Dark</button></div>
+            <div class="col-6"><button class="btn btn-outline-primary w-100 btn-sm">Outline</button></div>
+            <div class="col-6"><button class="btn btn-light w-100 btn-sm">Light</button></div>
+          </div>
+
+                    <button class="btn btn-outline-primary btn-lg"
+                  data-bs-toggle="collapse" data-bs-target="#faqCollapse">
+            <i class="bi bi-question-circle me-2"></i>Toggle FAQ
+          </button>
+
+          <div class="collapse" id="faqCollapse">
+                        <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed small" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#faq1">
+                    How do I register for an event?
+                  </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small">
+                    Fill in the registration form above and click <strong>Register Now</strong>.
+                    You'll get a confirmation email within minutes!
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed small" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Can I cancel my registration?
+                  </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small">
+                    Yes! Cancellations are accepted up to <strong>48 hours</strong> before the event date.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed small" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Is there a refund policy?
+                  </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body small">
+                    Refunds are processed within 5–7 business days after cancellation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- DISPLAY & VISIBILITY / RESPONSIVE SIDEBAR -->
+  <section class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-layout-split text-primary me-2"></i>Portal Navigation
+    </h2>
+    <div class="row g-4">
+
+            <div class="col-md-3 d-none d-md-block">
+        <div class="card border-primary border-2 shadow-sm">
+          <div class="card-header bg-primary text-white fw-bold small">
+            <i class="bi bi-layout-sidebar me-2"></i>Quick Links
+            <span class="badge bg-warning text-dark float-end d-none d-lg-inline">Desktop</span>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <a href="#events" class="text-decoration-none d-flex align-items-center gap-2">
+                <i class="bi bi-calendar text-primary"></i>Events
+              </a>
+            </li>
+            <li class="list-group-item">
+              <a href="#register" class="text-decoration-none d-flex align-items-center gap-2">
+                <i class="bi bi-pencil text-success"></i>Register
+              </a>
+            </li>
+            <li class="list-group-item">
+              <a href="#feedback" class="text-decoration-none d-flex align-items-center gap-2">
+                <i class="bi bi-chat text-warning"></i>Feedback
+              </a>
+            </li>
+            <li class="list-group-item">
+              <a href="#location" class="text-decoration-none d-flex align-items-center gap-2">
+                <i class="bi bi-geo-alt text-danger"></i>Location
+              </a>
+            </li>
+          </ul>
+                    <div class="card-footer d-none d-lg-flex justify-content-between align-items-center">
+            <small class="text-muted">Visible: tablet+</small>
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="col-md-9">
+                <div class="alert alert-info d-md-none">
+          <i class="bi bi-phone me-2"></i><strong>Mobile view:</strong> Sidebar is hidden on small screens.
+        </div>
+
+        <div class="card border-0 shadow-sm p-4">
+          <h5 class="fw-bold mb-3">Visibility Showcase</h5>
+          <div class="row g-2 text-center">
+            <div class="col-6 col-md-3">
+              <div class="bg-primary text-white rounded p-2 small d-block">
+                <i class="bi bi-eye"></i> Always Visible
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bg-success text-white rounded p-2 small d-none d-md-block">
+                <i class="bi bi-tablet"></i> Tablet+
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bg-warning text-dark rounded p-2 small d-none d-lg-block">
+                <i class="bi bi-laptop"></i> Desktop Only
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bg-danger text-white rounded p-2 small d-lg-none">
+                <i class="bi bi-phone"></i> Mobile/Tablet
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- USER PREFERENCES -->
+  <section id="preferences" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-heart-fill text-primary me-2"></i>Your Preferences
+    </h2>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4">
+          <div class="input-group mb-3">
+            <span class="input-group-text bg-primary text-white">
+              <i class="bi bi-heart"></i>
+            </span>
+            <select class="form-select" id="prefEvent" onchange="savePreference()">
+              <option value="">-- Select Preferred Event --</option>
+              <option value="Music">🎵 Music</option>
+              <option value="Tech">💻 Tech</option>
+              <option value="Food">🍜 Food</option>
+              <option value="Art">🎨 Art</option>
+            </select>
+          </div>
+          <div id="prefMsg" class="alert alert-info d-none small mb-3"></div>
+          <button class="btn btn-outline-danger" onclick="clearPreferences()">
+            <i class="bi bi-trash me-2"></i>Clear All Preferences
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- LOCATION / GEOLOCATION -->
+  <section id="location" class="mb-5">
+    <h2 class="fw-bold section-title">
+      <i class="bi bi-geo-alt-fill text-primary me-2"></i>Find Nearby Events
+    </h2>
+    <div class="text-center py-4">
+      <i class="bi bi-pin-map-fill text-primary" style="font-size:3.5rem;"></i>
+      <p class="text-muted mt-3 lead">Allow location access to discover events nearest to you.</p>
+      <button class="btn btn-primary btn-lg px-5 rounded-pill" onclick="findLocation()">
+        <i class="bi bi-crosshair me-2"></i>Find Nearby Events
+      </button>
+      <div id="locationResult"
+           class="alert alert-primary mt-4 d-none mx-auto"
+           style="max-width:420px;"></div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+
+<!-- FOOTER -->
+<footer class="bg-dark bg-gradient text-white py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold"><i class="bi bi-calendar-event-fill me-2 text-warning"></i>EventHub</h5>
+        <p class="text-secondary small">Your community. Your events. Your portal.</p>
+        <p class="text-secondary small">
+          <i class="bi bi-envelope me-1"></i>hello@eventhub.in &nbsp;
+          <i class="bi bi-telephone me-1"></i>1800-EVENT-HUB
+        </p>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <h6 class="fw-bold text-uppercase mb-3">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="text-secondary text-decoration-none small">Home</a></li>
+          <li><a href="#events" class="text-secondary text-decoration-none small">Events</a></li>
+          <li><a href="#register" class="text-secondary text-decoration-none small">Register</a></li>
+          <li><a href="#feedback" class="text-secondary text-decoration-none small">Feedback</a></li>
+          <li><a href="help.html" target="_blank" class="text-secondary text-decoration-none small">Help</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <h6 class="fw-bold text-uppercase mb-3">Follow Us</h6>
+                <div class="d-flex gap-2 justify-content-md-end mb-3">
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"
+             style="width:38px;height:38px;display:grid;place-items:center;" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"
+             style="width:38px;height:38px;display:grid;place-items:center;" aria-label="Twitter">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"
+             style="width:38px;height:38px;display:grid;place-items:center;" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"
+             style="width:38px;height:38px;display:grid;place-items:center;" aria-label="YouTube">
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="#" class="btn btn-outline-light btn-sm rounded-circle"
+             style="width:38px;height:38px;display:grid;place-items:center;" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4" />
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <p class="text-secondary small mb-0">© 2025 Local Community Event Portal. All rights reserved.</p>
+      <p class="text-secondary small mb-0 mt-2 mt-md-0">
+        Built with <i class="bi bi-bootstrap-fill text-primary"></i> Bootstrap 5
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="infoModalLabel">
+          <i class="bi bi-calendar2-event me-2"></i>All Event Details
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="list-group list-group-flush">
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-music-note me-2 text-primary"></i><strong>Music Festival</strong></span>
+                <span>
+                  <span class="badge bg-primary rounded-pill me-1">June 10</span>
+                  <span class="badge bg-light text-dark">₹500</span>
+                </span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-laptop me-2 text-success"></i><strong>Tech Talk</strong></span>
+                <span>
+                  <span class="badge bg-success rounded-pill me-1">June 20</span>
+                  <span class="badge bg-light text-dark">₹300</span>
+                </span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-egg-fried me-2 text-warning"></i><strong>Food Fair</strong></span>
+                <span>
+                  <span class="badge bg-warning text-dark rounded-pill me-1">July 1</span>
+                  <span class="badge bg-light text-dark">Free</span>
+                </span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-palette me-2 text-danger"></i><strong>Art Show</strong></span>
+                <span>
+                  <span class="badge bg-danger rounded-pill me-1">July 10</span>
+                  <span class="badge bg-light text-dark">₹200</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="alert alert-info small mb-2">
+              <i class="bi bi-geo-alt-fill me-1"></i>
+              <strong>Venue:</strong> Community Ground, Central Park, Chennai
+            </div>
+            <div class="alert alert-success small mb-2">
+              <i class="bi bi-clock me-1"></i>
+              <strong>Timings:</strong> 10:00 AM – 9:00 PM (all events)
+            </div>
+            <div class="alert alert-warning small mb-0">
+              <i class="bi bi-shield-check me-1"></i>
+              <strong>Entry:</strong> Show digital ticket at gate
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x me-1"></i>Close
+        </button>
+        <a href="#register" class="btn btn-primary" data-bs-dismiss="modal">
+          <i class="bi bi-pencil-square me-1"></i>Register Now
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1050;">
+  <a href="#" class="btn btn-primary shadow rounded-circle"
+     style="width:48px;height:48px;display:grid;place-items:center;"
+     title="Back to top">
+    <i class="bi bi-arrow-up-short fs-4"></i>
+  </a>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  /* ── Registration form submit ── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const out = document.getElementById('confirmOutput');
+    const name = document.getElementById('regName').value;
+    const event = document.getElementById('eventType').value;
+    out.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>
+      <strong>Registration Successful!</strong> Welcome, ${name}! You've registered for <strong>${event}</strong>.`;
+    out.classList.remove('d-none');
+    out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ── Exercise 6 HTML5 — onblur phone validation ── */
+  function validatePhone() {
+    const phone = document.getElementById('phone').value;
+    if (phone && !/^\d{10}$/.test(phone)) {
+      alert('⚠️ Please enter a valid 10-digit phone number.');
+      document.getElementById('phone').focus();
+    }
+  }
+
+  /* ── Exercise 6 HTML5 — onchange show event fee ── */
+  function showFeedbackFee() {
+    const fees = { Music: '₹500', Tech: '₹300', Food: 'Free', Art: '₹200' };
+    const val = document.getElementById('feedbackEventType').value;
+    const el = document.getElementById('feeDisplay');
+    if (val) {
+      el.innerHTML = `<i class="bi bi-cash-coin me-2"></i>Event Fee for <strong>${val}</strong>: <strong>${fees[val]}</strong>`;
+      el.classList.remove('d-none');
+    } else {
+      el.classList.add('d-none');
+    }
+  }
+
+  /* ── Exercise 6 HTML5 — onkeyup character count ── */
+  function countChars() {
+    const len = document.getElementById('feedbackText').value.length;
+    const el = document.getElementById('charCount');
+    el.textContent = len + ' / 300 characters';
+    el.className = len > 280 ? 'text-danger fw-bold' : 'text-muted';
+  }
+
+  /* ── Feedback submit (onclick) ── */
+  function submitFeedback() {
+    const text = document.getElementById('feedbackText').value.trim();
+    if (!text) { alert('Please write your feedback first!'); return; }
+    document.getElementById('feedbackSuccess').classList.remove('d-none');
+  }
+
+  function clearFeedback() {
+    document.getElementById('feedbackText').value = '';
+    document.getElementById('charCount').textContent = '0 / 300 characters';
+    document.getElementById('feedbackSuccess').classList.add('d-none');
+    document.getElementById('feeDisplay').classList.add('d-none');
+    document.getElementById('feedbackEventType').value = '';
+  }
+
+  /* ── Exercise 8 HTML5 — localStorage / sessionStorage ── */
+  function savePreference() {
+    const pref = document.getElementById('prefEvent').value;
+    if (!pref) return;
+    localStorage.setItem('preferredEvent', pref);
+    sessionStorage.setItem('sessionPref', pref);
+    const el = document.getElementById('prefMsg');
+    el.innerHTML = `✅ Preference saved: <strong>${pref}</strong>`;
+    el.classList.remove('d-none');
+  }
+
+  function clearPreferences() {
+    localStorage.clear();
+    sessionStorage.clear();
+    const el = document.getElementById('prefMsg');
+    el.innerHTML = '🗑️ All preferences cleared!';
+    el.className = 'alert alert-warning small mb-3';
+    el.classList.remove('d-none');
+    document.getElementById('prefEvent').value = '';
+  }
+
+  /* ── Exercise 9 HTML5 — Geolocation ── */
+  function findLocation() {
+    const el = document.getElementById('locationResult');
+    el.classList.remove('d-none');
+    el.className = 'alert alert-primary mt-4 d-block mx-auto';
+    el.style.maxWidth = '420px';
+    el.innerHTML = '<i class="bi bi-arrow-repeat me-2"></i>Locating you…';
+    if (!navigator.geolocation) {
+      el.innerHTML = '<i class="bi bi-x-circle me-2"></i>Geolocation not supported.';
+      el.className = 'alert alert-danger mt-4 d-block mx-auto';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        el.innerHTML = `<i class="bi bi-geo-alt-fill me-2"></i>
+          <strong>Location Found!</strong><br>
+          Latitude: <strong>${pos.coords.latitude.toFixed(4)}</strong>,
+          Longitude: <strong>${pos.coords.longitude.toFixed(4)}</strong><br>
+          <small class="text-muted">Accuracy: ±${Math.round(pos.coords.accuracy)}m</small>`;
+      },
+      err => {
+        const msg = err.code === 1 ? 'Location access denied.' : 'Could not retrieve location.';
+        el.innerHTML = `<i class="bi bi-x-circle me-2"></i>${msg}`;
+        el.className = 'alert alert-danger mt-4 d-block mx-auto';
+        el.style.maxWidth = '420px';
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  }
+
+  /* ── Exercise 7 HTML5 — onbeforeunload warn on leave ── */
+  window.onbeforeunload = function () {
+    const name = document.getElementById('regName')?.value;
+    if (name) return 'You have unsaved registration data. Are you sure you want to leave?';
+  };
+
+  /* ── Restore preferences on page load ── */
+  window.onload = function () {
+    const saved = localStorage.getItem('preferredEvent');
+    if (saved) {
+      const sel = document.getElementById('prefEvent');
+      if (sel) sel.value = saved;
+      const el = document.getElementById('prefMsg');
+      el.innerHTML = `👋 Welcome back! Saved preference: <strong>${saved}</strong>`;
+      el.classList.remove('d-none');
+    }
+    /* Console log for Exercise 10 HTML5 — Debugging with Chrome DevTools */
+    console.log('%c[EventHub] Page loaded. Bootstrap 5 active.', 'color:#0d6efd;font-weight:bold;');
+    console.log('localStorage preference:', localStorage.getItem('preferredEvent'));
+  };
+</script>
+
+</body>
+</html>

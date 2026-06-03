@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Community Event Portal</title>
+
+  <!-- Google Font - Exercise 5 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- External stylesheet - Exercise 1 -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Embedded style - Exercise 1 -->
+  <style>
+    /* body background */
+    body {
+      background-color: #f0f4f8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Header - using ID selector #mainHeader -->
+  <header id="mainHeader">
+    <div class="header-inner">
+      <div>
+        <!-- inline style to make heading red - Exercise 1 -->
+        <div class="portal-title" style="color: #ff6b6b;">🏛️ Community Events Portal</div>
+        <div class="portal-subtitle">Your city. Your events. Your community.</div>
+      </div>
+
+      <!-- Nav list - Exercise 6 -->
+      <nav>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#bulletin">Bulletin</a></li>
+          <li><a href="#admin">Admin</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#categories">Categories</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+
+    <!-- Events Section -->
+    <section id="events" class="content-section">
+      <h2 class="section-heading">Upcoming Events</h2>
+
+      <div class="events-grid">
+
+        <!-- eventCard class - Exercise 3 & 8 -->
+        <div class="eventCard" tabindex="0">
+          <div class="event-meta">📅 June 12, 2026 &nbsp;|&nbsp; 10:00 AM</div>
+          <h3>Summer Farmers Market</h3>
+          <p class="event-description">
+            Join us at Central Park for our annual summer farmers market. Fresh produce,
+            local crafts, live folk music, and family-friendly activities for all ages.
+          </p>
+          <br />
+          <a href="#register" class="cta-button">Register Now</a>
+        </div>
+
+        <div class="eventCard" tabindex="0">
+          <div class="event-meta">📅 June 20, 2026 &nbsp;|&nbsp; 6:30 PM</div>
+          <h3>Open-Air Cinema Night</h3>
+          <p class="event-description">
+            Bring a blanket and enjoy classic films under the stars in Riverside Meadows.
+            Popcorn and refreshments provided. Free entry for all residents.
+          </p>
+          <br />
+          <a href="#register" class="cta-button">Register Now</a>
+        </div>
+
+        <div class="eventCard" tabindex="0">
+          <div class="event-meta">📅 July 4, 2026 &nbsp;|&nbsp; 9:00 AM</div>
+          <h3>Heritage Marathon 5K</h3>
+          <p class="event-description">
+            Lace up and celebrate the city's heritage with a scenic 5K run through
+            the historic district. All fitness levels welcome. Medals for all finishers!
+          </p>
+          <br />
+          <a href="#register" class="cta-button">Register Now</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Community Bulletin - multi-column layout Exercise 9 -->
+    <section id="bulletin" class="content-section">
+      <h2 class="section-heading">Community Bulletin</h2>
+
+      <div class="bulletin-section">
+        <h2>This Month in Our Community</h2>
+        <div class="bulletin-text">
+          <p>
+            Welcome to the June edition of our community newsletter. This month has been
+            packed with exciting news, neighbourhood initiatives, and important updates
+            from the city council. We encourage every resident to stay informed and
+            participate in the events and decisions that shape our shared spaces.
+          </p>
+          <br />
+          <p>
+            The Public Works Department announced the completion of the Riverside Walkway
+            renovation project. The expanded path now accommodates cyclists and pedestrians
+            simultaneously with clearly marked lanes, improved lighting, and new benches
+            every 200 metres for resting spots. Residents celebrated the reopening with a
+            community ribbon-cutting ceremony on June 1st.
+          </p>
+          <br />
+          <p>
+            The local library has expanded its digital lending programme. All cardholders
+            now have access to over 50,000 e-books, audiobooks, and digital magazines at
+            no additional cost. Sign up online or visit the front desk. Youth reading clubs
+            resume every Saturday at 10 AM — new members are always welcome.
+          </p>
+          <br />
+          <p>
+            Volunteers are needed for the annual Green Day park clean-up on June 28th.
+            Teams will be assigned sections of Lakeview Park. Gloves, bags, and refreshments
+            will be provided. Families, schools, and corporate groups are all encouraged to
+            sign up. Contact the Parks Department for team registration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Table - Exercise 7 -->
+    <section id="admin" class="content-section">
+      <h2 class="section-heading">Events Admin Overview</h2>
+
+      <div class="events-admin-section">
+        <h2>All Registered Events</h2>
+        <br />
+        <table>
+          <thead>
+            <tr>
+              <th>Event Name</th>
+              <th>Date</th>
+              <th>Venue</th>
+              <th>Capacity</th>
+              <th>Registered</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Farmers Market</td>
+              <td>Jun 12, 2026</td>
+              <td>Central Park</td>
+              <td>500</td>
+              <td>312</td>
+              <td>Open</td>
+            </tr>
+            <tr>
+              <td>Cinema Night</td>
+              <td>Jun 20, 2026</td>
+              <td>Riverside Meadows</td>
+              <td>300</td>
+              <td>278</td>
+              <td>Almost Full</td>
+            </tr>
+            <tr>
+              <td>Heritage Marathon</td>
+              <td>Jul 4, 2026</td>
+              <td>Historic District</td>
+              <td>1000</td>
+              <td>545</td>
+              <td>Open</td>
+            </tr>
+            <tr>
+              <td>Green Day Clean-Up</td>
+              <td>Jun 28, 2026</td>
+              <td>Lakeview Park</td>
+              <td>200</td>
+              <td>89</td>
+              <td>Open</td>
+            </tr>
+            <tr>
+              <td>Youth Art Fair</td>
+              <td>Jul 15, 2026</td>
+              <td>City Hall Atrium</td>
+              <td>150</td>
+              <td>150</td>
+              <td>Full</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Registration Form - Exercise 8 -->
+    <section id="register" class="content-section">
+      <h2 class="section-heading">Register for an Event</h2>
+
+      <div class="registration-section">
+        <h2>Event Registration Form</h2>
+        <br />
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Priya Sharma" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="eventSelect">Choose Event</label>
+          <select id="eventSelect">
+            <option value="">-- Select an event --</option>
+            <option value="market">Summer Farmers Market</option>
+            <option value="cinema">Open-Air Cinema Night</option>
+            <option value="marathon">Heritage Marathon 5K</option>
+            <option value="cleanup">Green Day Clean-Up</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" rows="4" placeholder="Any dietary needs, accessibility requirements, etc."></textarea>
+        </div>
+
+        <!-- visibility:hidden vs display:none - Exercise 8 -->
+        <p style="font-size:0.82rem; color:#888; margin-bottom:12px;">
+          <span class="hidden-display">This text uses display:none — not in the layout at all.</span>
+          <span class="hidden-visibility">This text uses visibility:hidden — invisible but space reserved.</span>
+          (Exercise 8 demo: the hidden-display span takes no space; the hidden-visibility span preserves its space.)
+        </p>
+
+        <button class="cta-button" type="button">Submit Registration</button>
+      </div>
+    </section>
+
+    <!-- Categories List - Exercise 6 -->
+    <section id="categories" class="content-section">
+      <h2 class="section-heading">Event Categories</h2>
+
+      <div class="bulletin-section">
+        <h2>Browse by Category</h2>
+        <br />
+        <ul class="categories-list">
+          <li>🌿 Environment &amp; Sustainability</li>
+          <li>🎭 Arts, Culture &amp; Performance</li>
+          <li>🏃 Sports &amp; Fitness</li>
+          <li>👨‍👩‍👧 Family &amp; Children</li>
+          <li>📚 Education &amp; Workshops</li>
+          <li>🍎 Food, Farmers Markets &amp; Fairs</li>
+          <li>🤝 Volunteering &amp; Civic Engagement</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Local Community Event Portal &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Contact Us</a></p>
+    <p style="margin-top:8px; font-size:0.78rem;">Built with HTML5 &amp; CSS3 · Responsive · Accessible</p>
+  </footer>
+
+</body>
+</html>

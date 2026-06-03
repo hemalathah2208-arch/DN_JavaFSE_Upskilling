@@ -1,0 +1,453 @@
+/* styles.css - Local Community Event Portal */
+
+/* Exercise 3: universal selector to reset margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Exercise 5: importing Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* Body - Exercise 4: background color with fallback */
+body {
+  background-color: #f0f4f8;
+  background-image: url('https://www.transparenttextures.com/patterns/45-degree-fabric-light.png');
+  font-family: 'Lato', sans-serif;
+  color: #2c3e50;
+  line-height: 1.7;
+}
+
+/* Exercise 3: ID selector for header banner */
+#mainHeader {
+  background: linear-gradient(135deg, #1a3c5e 0%, #2e7d9f 60%, #4caacc 100%);
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Exercise 2: CTA button example */
+.cta-button {
+  background-color: #007BFF;
+  color: white;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+}
+
+.cta-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.portal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.portal-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Exercise 6: nav list - remove bullets */
+nav ul {
+  list-style-type: none;
+  list-style-position: inside;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  padding: 4px 2px;
+  margin: 0 2px;
+}
+
+/* Exercise 6: link pseudo-classes */
+nav ul li a:link {
+  color: #cce8f5;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 3px;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+nav ul li a:visited {
+  color: #aad4e8;
+}
+
+nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+nav ul li a:active {
+  background-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+/* Exercise 4: gradient on section headings */
+.section-heading {
+  background: linear-gradient(90deg, #1a3c5e, #2e7d9f);
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+
+.main-wrapper {
+  max-width: 1100px;
+  margin: 36px auto;
+  padding: 0 24px;
+}
+
+/* Exercise 3: element selector for all h2 */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #1a3c5e;
+  margin-bottom: 16px;
+}
+
+/* Exercise 3: grouping selector for h3 and p */
+h3, p {
+  font-family: 'Lato', sans-serif;
+  color: #2c3e50;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Exercise 3 & 8: eventCard - class selector, box model */
+.eventCard {
+  background-color: #ffffff;
+  border: 1px solid #d0dde8;
+  border-left: 5px solid #2e7d9f;
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin: 0 0 24px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+  outline: none;
+}
+
+.eventCard:focus-within {
+  outline: 3px solid #4caacc;
+}
+
+.eventCard:hover {
+  box-shadow: 0 6px 20px rgba(46, 125, 159, 0.18);
+  transform: translateY(-3px);
+}
+
+/* Exercise 5: typography on descriptions */
+.event-description {
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 300;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  line-height: 1.8;
+  color: rgba(44, 62, 80, 0.82);
+  margin-top: 8px;
+}
+
+.event-meta {
+  font-size: 0.82rem;
+  color: #2e7d9f;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* Exercise 8: visibility hidden vs display none */
+.hidden-visibility {
+  visibility: hidden;
+}
+
+.hidden-display {
+  display: none;
+}
+
+/* Community Bulletin */
+.bulletin-section {
+  background: #fff;
+  border: 1px solid #d0dde8;
+  border-radius: 6px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+/* Exercise 9: multi-column layout */
+.bulletin-text {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #2c3e50;
+  text-align: justify;
+}
+
+/* Table Styling - Exercise 7 */
+.events-admin-section {
+  background: #fff;
+  border-radius: 6px;
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 1px solid #d0dde8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+th {
+  background-color: #1a3c5e;
+  color: #ffffff;
+  padding: 12px 16px;
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+td {
+  padding: 11px 16px;
+  border: 1px solid #d0dde8;
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* zebra striping - Exercise 7 */
+tbody tr:nth-child(even) {
+  background-color: #eaf3f8;
+}
+
+tbody tr:hover {
+  background-color: #d0e8f3;
+}
+
+/* Registration Form */
+.registration-section {
+  background: #fff;
+  border-radius: 6px;
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 1px solid #d0dde8;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #1a3c5e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #b0c4d4;
+  border-radius: 4px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  background-color: #f7fafc;
+  transition: outline 0.15s ease;
+}
+
+/* Exercise 8: outline on focused input fields */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 3px solid #4caacc;
+  outline-offset: 2px;
+  border-color: #2e7d9f;
+  background-color: #fff;
+}
+
+/* Exercise 6: list styling */
+.categories-list {
+  list-style-type: disc;
+  list-style-position: inside;
+  padding-left: 8px;
+}
+
+.categories-list li {
+  padding: 5px 0;
+  margin: 2px 0;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  border-bottom: 1px dashed #d0dde8;
+}
+
+.categories-list li:last-child {
+  border-bottom: none;
+}
+
+/* Exercise 6: link styles */
+a:link {
+  color: #2e7d9f;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #1a5a7a;
+}
+
+a:hover {
+  color: #007BFF;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #e74c3c;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0;
+}
+
+.content-section {
+  margin-bottom: 36px;
+}
+
+/* Footer */
+footer {
+  background: #1a3c5e;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  padding: 24px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  margin-top: 48px;
+}
+
+footer a:link,
+footer a:visited {
+  color: #4caacc;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Exercise 10: media query for screens smaller than 768px */
+@media (max-width: 768px) {
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+
+  /* stack nav links vertically */
+  nav ul {
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  nav ul li a:link,
+  nav ul li a:visited {
+    display: block;
+    width: 100%;
+  }
+
+  .portal-title {
+    font-size: 1.4rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bulletin-text {
+    column-count: 1;
+    column-rule: none;
+  }
+
+  /* using vw for flexible width */
+  .main-wrapper {
+    width: 95vw;
+    padding: 0 12px;
+    margin: 20px auto;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th, td {
+    padding: 8px 10px;
+  }
+}
+
+/* tablet breakpoint */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .main-wrapper {
+    width: 92%;
+    padding: 0 16px;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
