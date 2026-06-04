@@ -1,16 +1,38 @@
+import java.util.concurrent.Executors;
+
 public class VirtualThreadsExample {
 
     public static void main(String[] args) throws Exception {
 
-        for (int i = 1; i <= 1000; i++) {
+        System.out.println("--- Virtual Threads using Thread.ofVirtual() ---");
 
-            int num = i;
+        Thread vt = Thread.ofVirtual().start(() ->
+            System.out.println(
+                "Virtual Thread running: "
+                + Thread.currentThread().isVirtual()
+            )
+        );
 
-            new Thread(() ->
-                System.out.println("Thread " + num)
-            ).start();
+        vt.join();
+
+        System.out.println("\n--- 1000 Virtual Threads using Executor ---");
+
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+
+            for (int i = 1; i <= 1000; i++) {
+
+                int num = i;
+
+                executor.submit(() ->
+                    System.out.println(
+                        "Task " + num
+                        + " | Virtual: "
+                        + Thread.currentThread().isVirtual()
+                    )
+                );
+            }
         }
 
-        Thread.sleep(5000);
+        System.out.println("All virtual threads completed.");
     }
 }

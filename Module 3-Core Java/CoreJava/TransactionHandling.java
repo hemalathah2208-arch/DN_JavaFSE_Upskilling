@@ -4,29 +4,26 @@ public class TransactionHandling {
 
     public static void main(String[] args) {
 
-        String url =
-            "jdbc:mysql://localhost:3306/bankdb";
-
-        String user = "root";
+        String url      = "jdbc:mysql://localhost:3306/bankdb";
+        String user     = "root";
         String password = "root";
+
+        Connection con = null;
 
         try {
 
-            Connection con =
-                DriverManager.getConnection(
-                    url, user, password
-                );
+            con = DriverManager.getConnection(url, user, password);
 
             con.setAutoCommit(false);
 
             PreparedStatement debit =
                 con.prepareStatement(
-                    "UPDATE accounts SET balance=balance-500 WHERE id=1"
+                    "UPDATE accounts SET balance = balance - 500 WHERE id = 1"
                 );
 
             PreparedStatement credit =
                 con.prepareStatement(
-                    "UPDATE accounts SET balance=balance+500 WHERE id=2"
+                    "UPDATE accounts SET balance = balance + 500 WHERE id = 2"
                 );
 
             debit.executeUpdate();
@@ -34,19 +31,34 @@ public class TransactionHandling {
 
             con.commit();
 
-            System.out.println(
-                "Transaction Successful"
-            );
+            System.out.println("Transaction Successful");
 
-            con.close();
+        } catch (Exception e) {
 
-        } catch(Exception e) {
+            System.out.println("Transaction Failed. Rolling back...");
 
-            System.out.println(
-                "Transaction Failed"
-            );
+            // Rollback to undo any partial changes
+            if (con != null) {
+                try {
+                    con.rollback();
+                    System.out.println("Rollback Successful");
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
+            }
 
             e.printStackTrace();
+
+        } finally {
+
+
+            if (con != null) {
+                try {
+                    con.close();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+            }
         }
     }
 }

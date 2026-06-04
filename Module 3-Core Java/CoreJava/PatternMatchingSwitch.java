@@ -2,28 +2,22 @@ public class PatternMatchingSwitch {
 
     static void checkType(Object obj) {
 
-        if (obj == null) {
+        switch (obj) {
 
-            System.out.println("Null Value");
+            case Integer i ->
+                System.out.println("Integer: " + i);
 
-        } else if (obj instanceof Integer) {
+            case String s ->
+                System.out.println("String: " + s);
 
-            Integer i = (Integer) obj;
-            System.out.println("Integer: " + i);
+            case Double d ->
+                System.out.println("Double: " + d);
 
-        } else if (obj instanceof String) {
+            case null ->
+                System.out.println("Null Value");
 
-            String s = (String) obj;
-            System.out.println("String: " + s);
-
-        } else if (obj instanceof Double) {
-
-            Double d = (Double) obj;
-            System.out.println("Double: " + d);
-
-        } else {
-
-            System.out.println("Unknown Type");
+            default ->
+                System.out.println("Unknown Type");
         }
     }
 
@@ -32,5 +26,6 @@ public class PatternMatchingSwitch {
         checkType(100);
         checkType("CTS");
         checkType(45.67);
+        checkType(null);
     }
 }
