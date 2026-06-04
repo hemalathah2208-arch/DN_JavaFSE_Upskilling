@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Community Event Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0d1f1f;
+      --surface: #122929;
+      --card: #163333;
+      --border: #1e4444;
+      --accent: #a8ff3e;
+      --accent2: #3effd1;
+      --text: #e8f5f5;
+      --muted: #7aacac;
+      --danger: #ff5e5e;
+      --success: #3effd1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--border);
+      color: var(--accent);
+    }
+
+    #welcomeBanner {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    #welcomeBanner h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    #welcomeBanner h1 span {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85em;
+      margin-top: 6px;
+    }
+
+    .special-offer {
+      display: inline-block;
+      margin: 18px 0;
+      padding: 8px 22px;
+      border: 1px solid var(--accent);
+      border-radius: 30px;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .hero-btn:hover {
+      background: #c0ff70;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 28px auto;
+      background: var(--surface);
+      padding: 40px 48px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group select option { background: var(--card); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+
+    .cta-button {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 11px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .cta-button:hover { background: #c0ff70; }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    #confirmOutput {
+      display: none;
+      margin-top: 12px;
+      background: rgba(62,255,209,0.08);
+      color: var(--success);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      border-left: 3px solid var(--success);
+    }
+
+    #searchBox {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      margin-bottom: 14px;
+    }
+
+    #searchBox:focus { outline: none; border-color: var(--accent); }
+    #searchBox::placeholder { color: var(--muted); }
+
+    #loadingSpinner {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .filter-btn {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    #totalRegistrations {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .event-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .event-card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .event-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .event-card-header {
+      padding: 16px 18px;
+      background: var(--border);
+    }
+
+    .event-card-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .event-card-header small { color: var(--muted); font-size: 12px; }
+
+    .event-card-body { padding: 14px 18px; }
+
+    .event-card-body p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .event-meta { display: flex; justify-content: space-between; align-items: center; }
+
+    .event-badge {
+      background: rgba(168,255,62,0.1);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .seats-badge {
+      background: rgba(62,255,209,0.1);
+      color: var(--accent2);
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .register-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .register-btn:hover { background: #c0ff70; }
+    .register-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+    #charCount { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    #feeDisplay { color: var(--accent); font-weight: 700; margin-top: 6px; font-size: 14px; }
+
+    .event-list-ul { list-style: none; padding: 0; margin-top: 12px; }
+
+    .event-list-ul li {
+      padding: 10px 16px;
+      margin: 6px 0;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .event-list-ul li:hover {
+      transform: translateX(5px);
+      border-color: var(--accent2);
+    }
+
+    video {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      display: block;
+    }
+
+    #videoMsg { color: var(--success); font-weight: 700; margin-top: 10px; font-size: 14px; }
+
+    #locationResult {
+      display: none;
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #prefMsg { color: var(--accent2); font-size: 14px; font-weight: 600; margin-top: 8px; }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; gap: 10px; padding: 14px 20px; }
+      #welcomeBanner h1 { font-size: 1.8rem; }
+      section { padding: 22px 16px; margin: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- exercise 1 - linking main.js -->
+  <script src="main.js" defer></script>
+
+  <nav>
+    <div class="nav-brand">◈ EventHub</div>
+    <div class="nav-links">
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#video">Video</a>
+      <a href="#preferences">Preferences</a>
+      <a href="#location">Location</a>
+    </div>
+  </nav>
+
+  <div id="welcomeBanner">
+    <h1>Welcome to the <span>Local Community Event Portal</span></h1>
+    <p class="special-offer">✨ Free registration for first-time users</p>
+    <br/>
+    <a href="#events" class="hero-btn">Explore Events →</a>
+  </div>
+
+  <!-- events section - cards added by js (exercise 7) -->
+  <section id="events">
+    <h2>Upcoming Events</h2>
+
+    <!-- search box - keydown and input events in main.js (exercise 8) -->
+    <input type="text" id="searchBox" placeholder="🔍 Search events..." />
+
+    <!-- filter buttons - onclick calls filterEvents() in js -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterEvents('All')">All</button>
+      <button class="filter-btn" onclick="filterEvents('Music')">🎵 Music</button>
+      <button class="filter-btn" onclick="filterEvents('Tech')">💻 Tech</button>
+      <button class="filter-btn" onclick="filterEvents('Food')">🍜 Food</button>
+      <button class="filter-btn" onclick="filterEvents('Art')">🎨 Art</button>
+    </div>
+
+    <div id="totalRegistrations">🎟️ Total Registrations: 0</div>
+    <div id="loadingSpinner">⏳ Loading events...</div>
+    <div id="eventCardsGrid" class="event-cards-grid"></div>
+  </section>
+
+  <!-- registration form - exercise 11 -->
+  <section id="register">
+    <h2>Event Registration</h2>
+    <form id="registrationForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Your full name" autofocus />
+        <span class="error-msg" id="nameError">⚠️ Name is required</span>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="your@email.com" />
+        <span class="error-msg" id="emailError">⚠️ Enter a valid email</span>
+      </div>
+      <div class="form-group">
+        <label>Select Event</label>
+        <select id="regEvent">
+          <option value="">-- Choose an Event --</option>
+          <option value="Music">🎵 Music Festival — ₹500</option>
+          <option value="Tech">💻 Tech Talk — ₹300</option>
+          <option value="Food">🍜 Food Fair — Free</option>
+          <option value="Art">🎨 Art Show — ₹200</option>
+        </select>
+        <span class="error-msg" id="eventError">⚠️ Please select an event</span>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea id="regMessage" placeholder="Any special requests..." rows="3"></textarea>
+      </div>
+      <!-- type=button so it doesnt refresh the page, handling submit in js -->
+      <button type="button" class="cta-button" id="registerBtn">🚀 Register Now</button>
+      <div id="confirmOutput"></div>
+    </form>
+  </section>
+
+  <!-- feedback section - exercise 8 and 12 -->
+  <section id="feedback">
+    <h2>Event Feedback</h2>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="text" id="phone" placeholder="10-digit number" />
+    </div>
+    <div class="form-group">
+      <label>Select Event</label>
+      <select id="feedbackEventSelect">
+        <option value="">-- Select --</option>
+        <option value="Music">🎵 Music Festival</option>
+        <option value="Tech">💻 Tech Talk</option>
+        <option value="Food">🍜 Food Fair</option>
+      </select>
+      <p id="feeDisplay"></p>
+    </div>
+    <div class="form-group">
+      <label>Your Feedback</label>
+      <textarea id="feedbackText" placeholder="Share your experience..." rows="4"></textarea>
+      <p id="charCount">0 characters typed</p>
+    </div>
+
+    <!-- TODO: maybe make this dynamic later -->
+    <ul class="event-list-ul" id="eventList">
+      <li>🎵 Music Festival</li>
+      <li>💻 Tech Talk</li>
+      <li>🍜 Food Fair</li>
+      <li>🎨 Art Show</li>
+    </ul>
+
+    <br/>
+    <!-- exercise 14 - jquery handles these two buttons -->
+    <button class="cta-button" id="submitFeedbackBtn">Submit Feedback</button>
+    <button class="cta-button" id="toggleCardsBtn" style="margin-left:10px; background:#1e4444; color:#a8ff3e; border:1px solid #a8ff3e;">Hide Events</button>
+  </section>
+
+  <!-- video section - canplay event in js (exercise 8) -->
+  <section id="video">
+    <h2>Event Promo Video</h2>
+    <video controls id="promoVideo">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+      Your browser does not support video.
+    </video>
+    <p id="videoMsg"></p>
+  </section>
+
+  <!-- preferences - localstorage exercise 8 -->
+  <section id="preferences">
+    <h2>Your Preferences</h2>
+    <div class="form-group">
+      <label>Preferred Event Type</label>
+      <select id="prefEvent">
+        <option value="">-- Select --</option>
+        <option value="Music">🎵 Music</option>
+        <option value="Tech">💻 Tech</option>
+        <option value="Food">🍜 Food</option>
+      </select>
+    </div>
+    <p id="prefMsg"></p>
+    <button class="cta-button" id="clearPrefBtn" style="background:#1e4444; color:#a8ff3e; border:1px solid #a8ff3e; margin-top:10px;">🗑️ Clear</button>
+  </section>
+
+  <!-- geolocation - exercise 9 -->
+  <section id="location">
+    <h2>Find Nearby Events</h2>
+    <p style="color:#7aacac; margin-bottom:14px;">Click below to find events near you.</p>
+    <button class="cta-button" id="locationBtn">📍 Find Nearby Events</button>
+    <div id="locationResult"></div>
+  </section>
+
+  <footer>
+    <p class="footer-brand">◈ EventHub</p>
+    <p>© 2025 Local Community Event Portal. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
